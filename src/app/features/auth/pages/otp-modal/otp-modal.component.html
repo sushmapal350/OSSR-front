@@ -1,0 +1,53 @@
+<div class="otp-modal-layer" role="dialog" aria-modal="true" aria-label="Verify OTP dialog">
+  <div class="otp-modal-dialog" role="document">
+    <div class="otp-modal-card">
+      <div class="otp-modal-header">
+        <h5 class="otp-modal-title">Verify OTP</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeModal()"></button>
+      </div>
+
+      <div class="otp-modal-body">
+        <p class="otp-subtitle">Enter the 4-digit code sent to your registered contact.</p>
+
+        <div class="otp-inputs" (click)="focusHiddenInput()">
+          <button
+            *ngFor="let digit of digits; let i = index"
+            type="button"
+            class="otp-cell"
+            [class.is-active]="i === activeIndex"
+            (click)="setActiveIndex(i)"
+            [attr.aria-label]="'OTP digit ' + (i + 1)"
+          >
+            {{ digit }}
+          </button>
+
+          <input
+            #otpHiddenInput
+            class="otp-hidden-input"
+            type="tel"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            autocomplete="one-time-code"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            (input)="onHiddenInput($event)"
+            (keydown)="onHiddenKeydown($event)"
+            (paste)="$event.preventDefault()"
+            aria-label="Enter 4-digit OTP"
+          />
+        </div>
+
+        <p class="otp-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+        <p class="otp-info" *ngIf="infoMessage">{{ infoMessage }}</p>
+      </div>
+
+      <div class="otp-modal-footer">
+        <a href="javascript:void(0)" class="resend-link" (click)="resendOtp()">Resend OTP</a>
+        <button type="button" class="btn btn-red2" (click)="verifyOtp()">Verify</button>
+      </div>
+    </div>
+  </div>
+</div>
+

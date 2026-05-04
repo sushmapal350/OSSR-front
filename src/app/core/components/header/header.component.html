@@ -1,0 +1,69 @@
+<div class="d-flex flex-column">
+  <div class="topbar py-2 w-100 position-relative">
+    <div class="container">
+      <div class="d-flex justify-content-between flex-wrap gap-2 ms-0 ms-lg-5">
+        <div class="d-flex gap-3 social-media-top">
+          <p class="mb-0">Serving: Nagpur | Mumbai | Hyderabad | Pune | PAN India</p>
+        </div>
+        <div class="d-flex gap-4">
+          <p class="mb-0">
+            <a href="mailto:info@ossr.in">
+              <i class="fa-solid fa-envelope-open-text me-2"></i>
+              info@ossr.in
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex w-100">
+    <div class="logo">
+      <a routerLink="/home" (click)="closeMenu()"><img src="assets/img/logo.png" alt="Ossr Tech" /></a>
+    </div>
+
+    <header>
+      <div class="container">
+        <nav class="navbar navbar-expand-lg">
+          <button class="navbar-toggler" type="button" (click)="toggleMenu()" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="offcanvas-start custom-offcanvas" [class.open]="menuOpen">
+            <div class="offcanvas-header">
+              <h5 class="offcanvas-title ps-4"><img src="assets/img/logo.png" alt="logo" /></h5>
+              <button type="button" class="btn-close btn-close-white text-reset" (click)="closeMenu()" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+              <ul>
+                <li><a routerLink="/home" routerLinkActive="active" class="nav-link px-0 px-lg-3" (click)="closeMenu()">Home</a></li>
+                <li><a routerLink="/about-us" routerLinkActive="active" class="nav-link px-0 px-lg-3" (click)="closeMenu()">About Us</a></li>
+                <li class="dropdown" [class.show]="servicesOpen" (click)="$event.stopPropagation()">
+                  <button type="button" class="nav-link dropdown-toggle px-0 px-lg-3" (click)="toggleServices($event)" [attr.aria-expanded]="servicesOpen">Our Services</button>
+                  <ul class="dropdown-menu dropdown-menu-large px-0 py-0" [class.show]="servicesOpen" [style.display]="servicesOpen ? 'block' : 'none'" (click)="$event.stopPropagation()">
+                    <li *ngFor="let service of siteData.serviceLinks">
+                      <a [routerLink]="service.route" routerLinkActive="active" class="dropdown-item" (click)="closeMenu()">{{ service.label }}</a>
+                    </li>
+                  </ul>
+                </li>
+                <li><a routerLink="/jobs" routerLinkActive="active" class="nav-link px-0 px-lg-3" (click)="closeMenu()">Career</a></li>
+              </ul>
+            </div>
+
+            <div class="actions contact-mobile d-none">
+              <a *ngIf="!auth.isLoggedIn()" class="btn-auth-outline" routerLink="/auth/login" (click)="closeMenu()">Login</a>
+              <button *ngIf="auth.isLoggedIn()" type="button" class="btn-auth-outline" (click)="logout()">Logout</button>
+              <a class="btn-contact" routerLink="/contact" (click)="closeMenu()">Contact Us</a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="actions">
+          <a *ngIf="!auth.isLoggedIn()" class="btn-auth-outline" routerLink="/auth/login" (click)="closeMenu()">Login</a>
+          <button *ngIf="auth.isLoggedIn()" type="button" class="btn-auth-outline" (click)="logout()">Logout</button>
+          <a class="btn-contact" routerLink="/contact" (click)="closeMenu()">Contact Us</a>
+        </div>
+      </div>
+    </header>
+  </div>
+</div>

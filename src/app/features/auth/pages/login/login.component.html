@@ -1,0 +1,57 @@
+<section class="auth-page">
+  <div class="container">
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <img src="assets/img/logo.png" alt="OSSR Tech" class="brand-logo" />
+        <h2>Welcome Back</h2>
+        <p>Login to manage your account and continue your OSSR journey.</p>
+        <div class="auth-pulse"></div>
+      </div>    
+
+      <div class="auth-card">
+        <h3>Login</h3>
+        <p class="subtext">Use your registered email and password</p>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" class="form-control" formControlName="email" placeholder="you@example.com" />
+          <p class="field-error" *ngIf="isInvalid('email')">Enter a valid email address.</p>  
+     
+          <label for="login-password">Password</label>
+          <div class="password-field">
+            <input id="login-password" [type]="showPassword ? 'text' : 'password'" class="form-control" formControlName="password" placeholder="Minimum 6 characters" />
+            <button type="button" class="password-toggle" (click)="togglePassword()" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+              <i class="fa-solid" [class.fa-eye]="!showPassword" [class.fa-eye-slash]=" showPassword"></i>
+            </button>
+          </div>
+          <p class="field-error" *ngIf="isInvalid('password')">Password must be at least 6 characters.</p>
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+            <div class="form-check mb-0">
+              <input id="remember-me" type="checkbox" class="form-check-input" formControlName="rememberMe" />
+              <label for="remember-me" class="form-check-label">Remember Me</label>
+            </div>
+
+            <div class="forgot-wrap mt-0">
+            <a routerLink="/auth/forgot-password" class="forgot-link">Forgot Password?</a>
+            </div>
+          </div>
+
+          <div class="alert alert-danger mb-3" role="alert" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-red2 w-100"
+            [disabled]="form.invalid || isLoading"
+            [attr.aria-busy]="isLoading"
+          >
+            {{ isLoading ? 'Logging in...' : 'Login' }}
+          </button>
+        </form>
+
+        <p class="switch-text">New here? <a routerLink="/auth/signup">Create an account</a></p>
+      </div>
+    </div>
+  </div>
+</section>

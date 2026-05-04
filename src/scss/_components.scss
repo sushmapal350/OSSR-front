@@ -1,0 +1,19 @@
+.btn-red2 {
+  background: #97362c;
+  color: #fff;
+  border: none;
+}
+
+.btn-red2:hover {
+  background: #7a2a22;
+  color: #fff;
+}
+
+.btn-red2:disabled,
+.btn-red2.disabled {
+  background: #9e9e9e !important;
+  border-color: #9e9e9e !important;
+  color: #fff !important;
+  cursor: not-allowed;
+  opacity: 1;
+}

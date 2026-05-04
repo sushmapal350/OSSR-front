@@ -1,0 +1,187 @@
+:host { display: block; }
+
+.career-hero {
+  padding: 3.5rem 0 4.5rem;
+  background: linear-gradient(90deg, rgba(22, 18, 24, 0.95) 0%, rgba(157, 56, 43, 0.82) 100%);
+}
+
+.career-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.jobs-page {
+  --accent: #b54734;
+  --accent-dark: #973727;
+  --soft: #fff3f1;
+  --ink: #2b2121;
+  --muted: #726565;
+  --line: #edd8d4;
+  background: #fff;
+}
+
+.jobs-page--search {
+  position: relative;
+  z-index: 2;
+  margin-top: -2.2rem;
+  padding: 1rem 0 1.5rem;
+}
+.jobs-page--listing { padding: 0 0 4rem; }
+
+.job-search-box,
+.job-filter-box,
+.job-card,
+.jobs-state-card {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(42, 24, 21, 0.08);
+}
+
+.job-search-box {
+  margin-top: 0;
+  padding: 0.9rem;
+  border-radius: 1.1rem;
+}
+.inputs-row { display: grid; grid-template-columns: 1fr 1fr 1.2fr auto; gap: 0.65rem; }
+.field,
+.input-box,
+.select-box { position: relative; }
+
+.field input,
+.field select,
+.input-box input,
+.select-box select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.input-box input { padding-left: 2.2rem; }
+.input-box i {
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  color: var(--accent);
+  transform: translateY(-50%);
+}
+
+.search-btn,
+.clear-btn,
+.jobs-button,
+.details-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.9rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.job-filter-box { padding: 1rem; background: #fff4f2; }
+.filter-section + .filter-section { margin-top: 1rem; }
+.filter-section h5 { margin: 0 0 0.6rem; color: var(--ink); font-size: 1rem; }
+
+.filter-list {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.filter-list label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.clear-btn { width: 100%; margin-top: 1rem; background: var(--accent-dark); }
+
+.jobs-stack { display: grid; gap: 1rem; }
+
+.job-card { padding: 1rem 1rem 1.1rem; }
+.job-card-header { display: flex; justify-content: space-between; margin-bottom: 0.6rem; }
+.posted-time {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.25rem;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.job-title { margin: 0 0 0.5rem; color: var(--ink); font-size: 1.55rem; }
+.job-description { margin: 0 0 0.8rem; color: var(--muted); line-height: 1.65; }
+
+.job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.meta-item i { color: var(--accent); }
+.details-btn { margin-left: auto; min-height: 2.5rem; padding-inline: 0.95rem; }
+
+.jobs-state-card {
+  display: grid;
+  place-items: center;
+  gap: 0.85rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.jobs-state-card h2,
+.jobs-state-card p { margin: 0; }
+.jobs-state-card p { color: var(--muted); }
+.jobs-state-card--error { border-color: rgba(151, 55, 39, 0.28); }
+.jobs-spinner { width: 2.5rem; height: 2.5rem; color: var(--accent); }
+
+@media (max-width: 991px) {
+  .career-hero {
+    padding: 3rem 0 3.75rem;
+  }
+
+  .inputs-row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 767px) {
+  .career-hero {
+    padding: 2.5rem 0 3.25rem;
+  }
+
+  .jobs-page--search {
+    margin-top: -1.5rem;
+  }
+
+  .inputs-row { grid-template-columns: 1fr; }
+  .job-meta { align-items: stretch; }
+  .details-btn { width: 100%; margin-left: 0; }
+}

@@ -1,0 +1,128 @@
+.services {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  min-height: 570px;
+  overflow: hidden;
+  background: url('../assets/img/networking-banner.png') no-repeat;
+  color: #fff;
+  padding-top: 3rem;
+}
+
+.services.field-force { background: url('../assets/img/field-force-banner.png') no-repeat; }
+.services.utility-meter { background: url('../assets/img/utility-meter-reading-banner.png') no-repeat; }
+.services.utility-mgn { background: url('../assets/img/utility-meter-mgn-banner.png') no-repeat; }
+.services.bulk-veriable { background: url('../assets/img/bulk-veriable-banner.png') no-repeat; }
+.services.consumer-indexing { background: url('../assets/img/consumer-indexing-banner.png') no-repeat; }
+.services.harware { background: url('../assets/img/IT-hardware-banner.png') no-repeat; }
+.services.drive-test { background: url('../assets/img/drive-test-banner.png') no-repeat; }
+.services.doc-mgn { background: url('../assets/img/document-mgn-banner.png') no-repeat; }
+
+.services h1 {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.services p {
+  color: #fff;
+  font-weight: 400;
+  padding-right: 0;
+}
+
+.network-img {
+  margin-top: -8rem;
+}
+
+.services-section {
+  margin-top: 0;
+}
+
+.services-card {
+  background: #fff;
+  padding: 25px 25px 10px;
+  border-radius: 10px;
+}
+
+.services-card h2 {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.service-item {
+  background: #f7f7f7;
+  border: 1px solid #eee;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.service-item:hover {
+  background: #efefef;
+}
+
+.service-item p {
+  font-weight: 400;
+  color: #000;
+  margin-bottom: 0;
+}
+
+.service-item i {
+  transform: rotateZ(45deg);
+  color: #000;
+}
+
+.service-list .service-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.service-list .icon img {
+  max-width: 54px;
+}
+
+.service-list .text h3 {
+  font-weight: 600;
+  color: #020202;
+  margin-bottom: 6px;
+}
+
+.service-list .text p {
+  color: #615959;
+  font-weight: 400;
+}
+
+.why-choose {
+  color: #615959;
+  line-height: 37px;
+}
+
+@media (min-width: 576px) {
+  .services {
+    min-height: 605px;
+    align-items: center;
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .services p {
+    padding-right: 28rem;
+  }
+
+  .services-section {
+    margin-top: -30rem;
+    padding: 25px 6px 10px;
+  }
+}

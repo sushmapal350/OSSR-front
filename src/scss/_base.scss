@@ -1,0 +1,97 @@
+body {
+  font-family: 'Outfit', sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.page-section {
+  padding: 3rem 0;
+}
+
+.page-hero {
+  background: #f8f9fa;
+  padding: 2.5rem 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.px-112 {
+  padding-right: 3rem;
+  padding-left: 3rem;
+}
+
+.py-65 {
+  padding: 40px 0;
+}
+
+.py-100 {
+  padding: 50px 0;
+}
+
+.py-40 {
+  padding: 20px 0;
+}
+
+.pt-100 {
+  padding-top: 50px;
+}
+
+.text-primary2 {
+  color: #000;
+}
+
+.text-green {
+  color: #000;
+}
+
+.gap1 {
+  gap: 4px;
+}
+
+.gap2 {
+  gap: 8px;
+}
+
+.gap3 {
+  gap: 12px;
+}
+
+.gap4 {
+  gap: 16px;
+}
+
+/* Prevent lingering Bootstrap backdrops from dimming the entire page. */
+.modal-backdrop,
+.offcanvas-backdrop {
+  display: none !important;
+}
+
+@media (min-width: 992px) {
+  .px-112 {
+    padding-right: 7rem;
+    padding-left: 7rem;
+  }
+
+  .py-65 {
+    padding: 65px 0;
+  }
+
+  .py-100 {
+    padding: 70px 0;
+  }
+
+  .py-40 {
+    padding: 40px 0;
+  }
+
+  .pt-100 {
+    padding-top: 100px;
+  }
+}

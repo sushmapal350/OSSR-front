@@ -1,0 +1,87 @@
+<section class="py-100 contact">
+  <div class="row">
+    <div class="col-12 col-lg-6">
+      <div class="contact-left">
+        <h5 class="fw-normal"><img src="assets/img/about-icon.png" class="me-2" alt="contact icon">CONTACT US</h5>
+        <h2 class="font-medium my-3">Get in Touch with OSSR Tech Solutions<br>Private Limited</h2>
+        <p class="pe-5">We are here to help you optimize your operations with reliable, scalable and cost-effective solutions.</p>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="d-flex gap-3">
+            <div class="w-100">
+              <input type="text" placeholder="Full Name" class="mb-2 w-100" formControlName="fullName">
+              <p class="field-error" *ngIf="isInvalid('fullName')">Please enter a valid full name.</p>
+            </div>
+            <div class="w-100">
+              <input type="text" placeholder="Work Phone Number" class="mb-2 w-100" formControlName="workPhone" maxlength="10">
+              <p class="field-error" *ngIf="isInvalid('workPhone')">Please enter a valid 10-digit phone number.</p>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3">
+            <div class="w-100">
+              <input type="text" placeholder="Company Name" class="mb-2 w-100" formControlName="companyName">
+              <p class="field-error" *ngIf="isInvalid('companyName')">Please enter company name.</p>
+            </div>
+            <div class="w-100">
+              <input type="text" placeholder="Postal / PIN Code" class="mb-2 w-100" formControlName="pinCode" maxlength="6">
+              <p class="field-error" *ngIf="isInvalid('pinCode')">Please enter a valid 6-digit PIN code.</p>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3">
+            <div class="w-100">
+              <input type="email" placeholder="Your Email" class="mb-2 w-100" formControlName="email">
+              <p class="field-error" *ngIf="isInvalid('email')">Please enter a valid email address.</p>
+            </div>
+            <div class="w-100">
+              <select class="form-select custom-select mb-2" formControlName="serviceRequired">
+                <option selected disabled>Service Required</option>
+                <option *ngFor="let service of serviceLinks" [value]="service.label">{{ service.label }}</option>
+              </select>
+              <p class="field-error" *ngIf="isInvalid('serviceRequired')">Please select a service.</p>
+            </div>
+          </div>
+
+          <textarea placeholder="Message" formControlName="message"></textarea>
+          <p class="field-error" *ngIf="isInvalid('message')">Please enter at least 10 characters in message.</p>
+
+          <p class="field-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+          <p class="field-success" *ngIf="sent">Your request has been sent successfully.</p>
+
+          <button type="submit" class="btn btn-red2 mt-3" [disabled]="loading">
+            {{ loading ? 'Sending...' : 'Send Request' }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="contact-right mt-5">
+        <div class="info-card">
+          <div class="info-box">
+            <div class="icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+            <div>
+              <h4>Address</h4>
+              <p>Rai Town, E-11, Hingna Rd, Gedam<br> Layout, Lokmanya Nagar, Nagpur, <br>Nildoh ct, Maharashtra 441110</p>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
+            <div>
+              <h4>Mail Us</h4>
+              <p><a href="mailto:info@ossr.in"><i class="fa-solid fa-envelope-open-text me-2" aria-hidden="true"></i>info@ossr.in</a></p>
+            </div>
+          </div>
+        </div>
+
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119118.47992440368!2d78.92985533644347!3d21.094518653043426!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd495374a36ece7%3A0x8f0bbd61c465d7df!2sOSSR%20Tech%20Solutions%20Pvt.Ltd!5e0!3m2!1sen!2sin!4v1766130012081!5m2!1sen!2sin"
+          style="border: 0; height: 527px;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="OSSR Tech location map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>

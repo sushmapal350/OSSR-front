@@ -1,0 +1,74 @@
+.banner-about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 160px;
+  background: url('../assets/img/about-banner.png') no-repeat center/cover;
+  color: #fff;
+}
+
+.career {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 160px;
+  background: url('../assets/img/career.png') no-repeat center/cover;
+  color: #fff;
+}
+
+.contact-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 160px;
+  background: url('../assets/img/contact.png') no-repeat center/cover;
+  color: #fff;
+}
+
+.services {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 260px;
+  padding-top: 0;
+  background: url('../assets/img/networking-banner.png') no-repeat center/cover;
+  color: #fff;
+}
+
+.services.field-force { background-image: url('../assets/img/field-force-banner.png'); }
+.services.utility-meter { background-image: url('../assets/img/utility-meter-reading-banner.png'); }
+.services.utility-mgn { background-image: url('../assets/img/utility-meter-mgn-banner.png'); }
+.services.bulk-veriable { background-image: url('../assets/img/bulk-veriable-banner.png'); }
+.services.consumer-indexing { background-image: url('../assets/img/consumer-indexing-banner.png'); }
+.services.harware { background-image: url('../assets/img/IT-hardware-banner.png'); }
+.services.drive-test { background-image: url('../assets/img/drive-test-banner.png'); }
+.services.doc-mgn { background-image: url('../assets/img/document-mgn-banner.png'); }
+
+.services h1,
+.banner-about h1,
+.career h1,
+.contact-page h1 {
+  color: #fff;
+  font-weight: 600;
+}
+
+.services p {
+  color: #fff;
+}
+
+@media (min-width: 1200px) {
+  .banner-about,
+  .career,
+  .contact-page,
+  .services {
+    min-height: 420px;
+  }
+
+  .services p {
+    padding-right: 28rem;
+  }
+}

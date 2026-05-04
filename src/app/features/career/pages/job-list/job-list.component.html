@@ -1,0 +1,205 @@
+<section class="career-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <h1>Career</h1>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jobs-page jobs-page--search">
+  <div class="container">
+    <div class="job-search-box">
+      <div class="inputs-row">
+        <div class="field">
+          <select [value]="titleFilter()" (change)="updateTitleFilter($any($event.target).value)">
+            <option value="">Job Title</option>
+            @for (job of jobs(); track trackByJobId($index, job)) {
+              <option [value]="job.title">{{ job.title }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <select [value]="locationFilter()" (change)="updateLocationFilter($any($event.target).value)">
+            <option value="">Location</option>
+            @for (location of locationOptions(); track location) {
+              <option [value]="location">{{ location }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <input
+            type="text"
+            placeholder="Keyword"
+            [value]="keywordFilter()"
+            (input)="updateKeywordFilter($any($event.target).value)" />
+        </div>
+
+        <button type="button" class="search-btn">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          Search
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jobs-page jobs-page--listing">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-3">
+        <div class="job-filter-box">
+          <div class="filter-section">
+            <h5>Search by Job Title</h5>
+            <div class="input-box">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <input
+                type="text"
+                placeholder="Job title or keyword"
+                [value]="keywordFilter()"
+                (input)="updateKeywordFilter($any($event.target).value)" />
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <h5>Location</h5>
+            <div class="select-box">
+              <select [value]="locationFilter()" (change)="updateLocationFilter($any($event.target).value)">
+                <option value="">Choose city</option>
+                @for (location of locationOptions(); track location) {
+                  <option [value]="location">{{ location }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <h5>Category</h5>
+            <ul class="filter-list">
+              @for (category of categoryOptions(); track category) {
+                <li>
+                  <label>
+                    <input
+                      type="radio"
+                      name="category"
+                      [value]="category"
+                      [checked]="selectedCategory() === category"
+                      (change)="updateCategoryFilter(category)" />
+                    {{ category }}
+                  </label>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="filter-section">
+            <h5>Job Type</h5>
+            <ul class="filter-list">
+              @for (jobType of jobTypeOptions(); track jobType) {
+                <li>
+                  <label>
+                    <input
+                      type="radio"
+                      name="jobType"
+                      [value]="jobType"
+                      [checked]="selectedJobType() === jobType"
+                      (change)="updateJobTypeFilter(jobType)" />
+                    {{ jobType }}
+                  </label>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="filter-section">
+            <h5>Experience Level</h5>
+            <ul class="filter-list">
+              @for (experience of experienceOptions(); track experience) {
+                <li>
+                  <label>
+                    <input
+                      type="radio"
+                      name="experience"
+                      [value]="experience"
+                      [checked]="selectedExperience() === experience"
+                      (change)="updateExperienceFilter(experience)" />
+                    {{ experience }}
+                  </label>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <button type="button" class="clear-btn" (click)="clearFilters()">Clear Filters</button>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-9">
+        @if (isLoading()) {
+          <div class="jobs-state-card" aria-live="polite">
+            <div class="spinner-border jobs-spinner" role="status" aria-hidden="true"></div>
+            <p>Loading available jobs...</p>
+          </div>
+        } @else if (errorMessage()) {
+          <div class="jobs-state-card jobs-state-card--error" role="alert">
+            <h2>Unable to fetch jobs</h2>
+            <p>{{ errorMessage() }}</p>
+            <button type="button" class="jobs-button jobs-button--primary" (click)="retry()">Try again</button>
+          </div>
+        } @else if (!jobs().length) {
+          <div class="jobs-state-card" aria-live="polite">
+            <h2>No jobs found</h2>
+            <p>There are no open positions at the moment. Please check back later.</p>
+          </div>
+        } @else if (!filteredJobs().length) {
+          <div class="jobs-state-card" aria-live="polite">
+            <h2>No matching jobs found</h2>
+            <p>Try changing the search or clearing the filters.</p>
+            <button type="button" class="jobs-button jobs-button--primary" (click)="clearFilters()">Reset filters</button>
+          </div>
+        } @else {
+          <div class="jobs-stack">
+            @for (job of filteredJobs(); track trackByJobId($index, job)) {
+              <article class="job-card">
+                <div class="job-card-header">
+                  <span class="posted-time">{{ job.category }}</span>
+                </div>
+
+                <h2 class="job-title">{{ job.title }}</h2>
+
+                <p class="job-description">{{ job.shortDescription }}</p>
+
+                <div class="job-meta">
+                  <div class="meta-item">
+                    <i class="fas fa-briefcase" aria-hidden="true"></i>
+                    {{ job.experience }}
+                  </div>
+
+                  <div class="meta-item">
+                    <i class="fas fa-clock" aria-hidden="true"></i>
+                    {{ job.jobType }}
+                  </div>
+
+                  <div class="meta-item">
+                    <i class="fas fa-wallet" aria-hidden="true"></i>
+                    {{ job.salaryRange }}
+                  </div>
+
+                  <div class="meta-item">
+                    <i class="fas fa-location-dot" aria-hidden="true"></i>
+                    {{ job.location }}
+                  </div>
+
+                  <a class="btn details-btn" [routerLink]="['/job', job.id]">Job Details</a>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

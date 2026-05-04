@@ -1,0 +1,227 @@
+<section class="job-detail-page">
+    <div class="container">
+        <a class="job-detail-page__back" routerLink="/jobs">Back to jobs</a>
+
+        @if (isLoading()) {
+            <div class="job-state-card" aria-live="polite">
+                <div class="spinner-border job-spinner" role="status" aria-hidden="true"></div>
+                <p>Loading job details...</p>
+            </div>
+        } @else if (errorMessage()) {
+            <div class="job-state-card job-state-card--error" role="alert">
+                <h1>Unable to load this job</h1>
+                <p>{{ errorMessage() }}</p>
+                <a class="jobs-button jobs-button--secondary" routerLink="/jobs">Return to jobs</a>
+            </div>
+        } @else if (job(); as selectedJob) {
+            <div class="job-detail-page__hero">
+                <div>
+                    <p class="job-detail-page__eyebrow">{{ selectedJob.category }}</p>
+                    <h1>{{ selectedJob.title }}</h1>
+                </div>
+
+                <div class="job-detail-page__summary">
+                    <span>{{ selectedJob.experience }}</span>
+                    <span>{{ selectedJob.jobType }}</span>
+                    <span>{{ selectedJob.salaryRange }}</span>
+                    <span>{{ selectedJob.location }}</span>
+                </div>
+            </div>
+
+            <div class="job-detail-page__grid">
+                <article class="job-detail-content">
+                    <section class="job-detail-section">
+                        <h2>Job Description</h2>
+                        <p>{{ selectedJob.shortDescription }}</p>
+                    </section>
+
+                    <section class="job-detail-section">
+                        <h2>Key Responsibilities</h2>
+                        @if (selectedJob.responsibilities.length) {
+                            <ul>
+                                @for (responsibility of selectedJob.responsibilities; track responsibility) {
+                                    <li>{{ responsibility }}</li>
+                                }
+                            </ul>
+                        } @else {
+                            <p>No responsibilities listed.</p>
+                        }
+                    </section>
+
+                    <section class="job-detail-section">
+                        <h2>Professional Skills</h2>
+                        @if (selectedJob.skills.length) {
+                            <ul>
+                                @for (skill of selectedJob.skills; track skill) {
+                                    <li>{{ skill }}</li>
+                                }
+                            </ul>
+                        } @else {
+                            <p>No skills listed.</p>
+                        }
+                    </section>
+
+                    <section class="job-detail-section">
+                        <h2>Benefits</h2>
+                        @if (selectedJob.benefits.length) {
+                            <ul>
+                                @for (benefit of selectedJob.benefits; track benefit) {
+                                    <li>{{ benefit }}</li>
+                                }
+                            </ul>
+                        } @else {
+                            <p>No benefits listed.</p>
+                        }
+                    </section>
+                </article>
+
+                <aside class="job-detail-sidebar">
+                    <div class="job-overview-card">
+                        <h2>Job Overview</h2>
+
+                        <dl>
+                            <div>
+                                <dt>Job Title</dt>
+                                <dd>{{ selectedJob.title }}</dd>
+                            </div>
+                            <div>
+                                <dt>Job Type</dt>
+                                <dd>{{ selectedJob.jobType }}</dd>
+                            </div>
+                            <div>
+                                <dt>Category</dt>
+                                <dd>{{ selectedJob.category }}</dd>
+                            </div>
+                            <div>
+                                <dt>Experience</dt>
+                                <dd>{{ selectedJob.experience }}</dd>
+                            </div>
+                            <div>
+                                <dt>Degree</dt>
+                                <dd>{{ selectedJob.degree }}</dd>
+                            </div>
+                            <div>
+                                <dt>Salary</dt>
+                                <dd>{{ selectedJob.salaryRange }}</dd>
+                            </div>
+                            <div>
+                                <dt>Location</dt>
+                                <dd>{{ selectedJob.location }}</dd>
+                            </div>
+                        </dl>
+
+                        <button type="button" class="jobs-button jobs-button--primary" (click)="openApplyModal()">
+                            Apply Job
+                        </button>
+
+                        @if (applicationNotice() && !isApplyModalOpen()) {
+                            <p class="job-overview-card__notice" aria-live="polite">{{ applicationNotice() }}</p>
+                        }
+                    </div>
+
+                    <div class="job-map-card">
+                        <h2>Location Map</h2>
+                        <iframe
+                            title="Job location map"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            [src]="mapUrl()"></iframe>
+                    </div>
+                </aside>
+            </div>
+        }
+    </div>
+
+    @if (isApplyModalOpen() && job(); as selectedJob) {
+        <div class="apply-modal" role="dialog" aria-modal="true" [attr.aria-labelledby]="'apply-job-title'">
+            <button
+                type="button"
+                class="apply-modal__backdrop"
+                aria-label="Close application form"
+                (click)="closeApplyModal()"></button>
+
+            <div class="apply-modal__dialog">
+                <div class="apply-modal__header">
+                    <div>
+                        <p class="apply-modal__eyebrow">Apply for role</p>
+                        <h2 id="apply-job-title">{{ selectedJob.title }}</h2>
+                    </div>
+
+                    <button type="button" class="apply-modal__close" aria-label="Close" (click)="closeApplyModal()">
+                        ×
+                    </button>
+                </div>
+
+                <form class="apply-form" [formGroup]="applyForm" (ngSubmit)="applyForJob()">
+                    @if (hasSubmittedApplication()) {
+                        <div class="apply-form__success" role="status" aria-live="polite">
+                            <h3>Application Submitted</h3>
+                            <p>{{ modalNotice() }}</p>
+                        </div>
+
+                        <div class="apply-form__actions apply-form__actions--single">
+                            <button type="button" class="jobs-button jobs-button--primary" (click)="closeApplyModal()">
+                                Close
+                            </button>
+                        </div>
+                    } @else {
+                        @if (applicationError()) {
+                            <p class="apply-form__error" role="alert">{{ applicationError() }}</p>
+                        }
+
+                        <label class="apply-form__field">
+                            <span>Name</span>
+                            <input type="text" formControlName="fullName" placeholder="Enter your full name" />
+                            @if (isInvalid('fullName')) {
+                                <small>Please enter your name.</small>
+                            }
+                        </label>
+
+                        <label class="apply-form__field">
+                            <span>Email</span>
+                            <input type="email" formControlName="email" placeholder="Enter your email address" />
+                            @if (isInvalid('email')) {
+                                <small>Please enter a valid email address.</small>
+                            }
+                        </label>
+
+                        <label class="apply-form__field apply-form__field--file">
+                            <span>Resume</span>
+                            <input
+                                #resumeInput
+                                class="apply-form__native-file-input"
+                                type="file"
+                                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                (click)="$event.stopPropagation()"
+                                (change)="onResumeSelected($event)" />
+                            <div class="apply-form__file-actions">
+                                <button type="button" class="apply-form__file-button" (click)="openResumePicker()">
+                                    Choose File
+                                </button>
+                                @if (resumeFileName()) {
+                                    <button type="button" class="apply-form__file-clear" (click)="clearResumeSelection()">
+                                        Remove
+                                    </button>
+                                }
+                            </div>
+                            <strong>{{ resumeFileName() || 'No file selected yet.' }}</strong>
+                            <p class="apply-form__hint">Upload a PDF, DOC, or DOCX file.</p>
+                            @if (isInvalid('resume')) {
+                                <small>Please upload your resume.</small>
+                            }
+                        </label>
+
+                        <div class="apply-form__actions">
+                            <button type="button" class="jobs-button jobs-button--secondary" [disabled]="isSubmittingApplication()" (click)="closeApplyModal()">
+                                Cancel
+                            </button>
+                            <button type="submit" class="jobs-button jobs-button--primary" [disabled]="isSubmittingApplication()">
+                                {{ isSubmittingApplication() ? 'Submitting...' : 'Submit Application' }}
+                            </button>
+                        </div>
+                    }
+                </form>
+            </div>
+        </div>
+    }
+</section>

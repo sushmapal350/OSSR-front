@@ -1,0 +1,138 @@
+.otp-modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  pointer-events: none;
+}
+
+.otp-modal-dialog {
+  width: min(500px, 100%);
+  pointer-events: auto;
+}
+
+.otp-modal-card {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.otp-modal-header,
+.otp-modal-body,
+.otp-modal-footer {
+  padding: 1rem;
+}
+
+.otp-modal-header,
+.otp-modal-footer {
+  display: flex;
+  align-items: center;
+}
+
+.otp-modal-header {
+  justify-content: space-between;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.otp-modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.otp-modal-footer {
+  justify-content: flex-end;
+  gap: 0.5rem;
+  border-top: 1px solid #dee2e6;
+}
+
+.otp-subtitle {
+  margin: 0 0 1rem;
+  color: #575a61;
+  text-align:center;
+}
+
+.otp-inputs {
+  position: relative;
+  display: flex;
+  gap: 29px;
+  justify-content: center;
+}
+
+.otp-cell {
+  width: 38px;
+  height: 38px;
+  background: #fff;
+  border: 1px solid #d5d5dd;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.otp-cell.is-active {
+  border-color: #97362c;
+  box-shadow: 0 0 0 2px rgba(151, 54, 44, 0.12);
+}
+
+.otp-hidden-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  left: -9999px;
+}
+
+.otp-error {
+  margin: 0.8rem 0 0;
+  color: #c0392b;
+  font-size: 0.88rem;
+}
+
+.otp-info {
+  margin: 0.8rem 0 0;
+  color: #2e7d32;
+  font-size: 0.88rem;
+}
+
+.resend-link {
+  margin-right: auto;
+  color: #97362c;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+  .otp-inputs {
+    gap: 0.45rem;
+  }
+
+  .otp-cell {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+
+  .otp-modal-layer {
+    padding: 0.75rem;
+  }
+
+  .otp-modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .resend-link {
+    margin-right: 0;
+    text-align: center;
+  }
+}

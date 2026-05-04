@@ -1,0 +1,80 @@
+<footer class="site-footer mt-5">
+  <div class="container-fluid px-112 footer-top">
+    <div class="row g-4">
+      <div class="col-12 col-lg-4">
+        <img src="assets/img/logo.png" alt="OSSR Tech" class="footer-logo">
+        <p>OSSR TECH Solutions Pvt. Ltd. is a trusted technology and service partner delivering reliable, secure, and cost-effective solutions across Document Management, Utility Operations, Manpower Outsourcing, IT Infrastructure, and Digital Transformation.</p>
+        <p>With over a decade of expertise, we support enterprises in streamlining operations, enhancing productivity, and achieving sustainable business growth.</p>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6>Our Company</h6>
+        <ul>
+          <li><a routerLink="/about-us">About OSSR</a></li>
+          <li><a routerLink="/jobs">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="col-12 col-lg-3">
+        <h6>Services</h6>
+        <ul>
+          <li *ngFor="let service of siteData.serviceLinks"><a [routerLink]="service.route">{{ service.label }}</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6>Support</h6>
+        <ul>
+          <li><a href="javascript:void(0)">Help Center</a></li>
+          <li><a href="javascript:void(0)">FAQs</a></li>
+          <li><a href="javascript:void(0)">Report a Problem</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-1">
+        <h6>Quick Links</h6>
+        <ul>
+          <li><a routerLink="/contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="newsletter-box">
+      <h4>Newsletter To Connect Our Services In Your Area</h4>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your Email" aria-label="Email">
+        <button type="button">Subscribe</button>
+      </div>
+    </div>
+
+    <div class="row g-4 office-row">
+      <div class="col-12 col-lg-4">
+        <div class="office-card">
+          <h5><img src="assets/img/location-icon.png" alt="Location"> Registered Office</h5>
+          <h6>OSSR TECH SOLUTIONS PVT. LTD.</h6>
+          <p>Rai Town, E-11, Hingna Rd, Gedam Layout, Lokmanya Nagar, Nagpur, Nildoh ct, Maharashtra 441110</p>
+        </div>
+      </div>
+      <div class="col-12 col-lg-4">
+        <div class="office-card">
+          <h5><img src="assets/img/location-icon.png" alt="Location"> Branch Office</h5>
+          <h6>OSSR TECH SOLUTIONS PVT. LTD.</h6>
+          <p>Portion No. S-6, 2nd Floor, B-61, Sector-2, Noida UP-201301</p>
+        </div>
+      </div>
+      <div class="col-12 col-lg-4">
+        <div class="office-card">
+          <h5><img src="assets/img/location-icon.png" alt="Location"> Branch Office</h5>
+          <h6>OSSR TECH SOLUTIONS PVT. LTD.</h6>
+          <p>A-3/9, Sector-1, Near Nasha Mukti Kendra, Adarsh School, Udaya Society, Behind Ayappa tempal, Tatibandh, Raipur (C.G.) pin code-492099</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container-fluid px-112">
+      <p>© 2021-25 OSSR Services Limited (formerly known as OSSR Services Pvt Ltd). All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>

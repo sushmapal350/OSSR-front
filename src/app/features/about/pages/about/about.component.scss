@@ -1,0 +1,143 @@
+.banner-about {
+  background-size: 100% 100%;
+}
+
+.about-sec {
+  background: url('../../../../../assets/img/about-sec.png');
+  background-repeat: no-repeat;
+  background-position: top right;
+}
+
+.director {
+  background-color: #09131b;
+  border-top-left-radius: 2rem;
+  border-bottom-left-radius: 2rem;
+  margin-left: 2rem;
+  color: #e0e0e0;
+
+  h2 {
+    color: #fff;
+  }
+
+  p {
+    color: #e0e0e0;
+  }
+}
+
+.features-section {
+  background: #f3f3f3;
+}
+
+.features-section h2 {
+  color: #0b0f14;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 2.4rem;
+  row-gap: 3.2rem;
+}
+
+.feature-box h2 {
+  margin: 0 0 0.7rem;
+  color: #8b3026;
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.feature-box p {
+  margin: 0;
+  color: #1e2b3b;
+  font-size: 1.03rem;
+  line-height: 1.55;
+}
+
+.feature-box p.fw-semibold {
+  margin-bottom: 0.2rem !important;
+  color: #243447;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.presence {
+  position: relative;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+.presence h2 {
+  color: #fff;
+}
+
+.presence-subtitle {
+  color: #f1f1f1;
+  font-size: 2rem;
+}
+
+.presence-map-wrap {
+  margin-top: 0.5rem;
+}
+
+.presence-map {
+  max-width: 680px;
+  width: 100%;
+}
+
+.presence::before {
+  content: '';
+  position: absolute;
+  left: -140px;
+  bottom: -120px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: rgba(151, 54, 44, 0.65);
+}
+
+@media (max-width: 1399.98px) {
+  .features-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    row-gap: 2rem;
+  }
+
+  .presence-subtitle {
+    font-size: 1.15rem;
+  }
+
+  .presence-map {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+  }
+
+  .feature-box h2 {
+    font-size: 2rem;
+  }
+
+  .presence {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  .presence::before {
+    width: 220px;
+    height: 220px;
+    left: -90px;
+    bottom: -90px;
+  }
+}
